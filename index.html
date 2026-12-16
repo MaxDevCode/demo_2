@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#422c26" id="theme">
+  <title>Анна и Максим · 14 августа 2027</title>
+  <meta name="description" content="Пример свадебного приглашения Анны и Максима. Откройте конверт, посмотрите программу и выберите наряд по цвету.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Анна и Максим · Свадебное приглашение">
+  <meta property="og:description" content="Демо свадебного сайта с музыкой, подборкой нарядов и анкетой для гостей.">
+  <meta property="og:image" content="media/pair.webp">
+  <link rel="icon" href="media/seal.webp">
+  <link rel="preload" href="media/pismo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/jost.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/seal.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="letter.css">
+  <script>document.documentElement.classList.add('sealed')</script>
+  <script src="letter.js" defer onerror="document.documentElement.classList.remove('sealed')"></script>
+</head>
+<body>
+  <audio id="song" loop preload="none" src="media/august.mp3"></audio>
+  <button type="button" class="music" id="music" hidden aria-label="Включить музыку" aria-pressed="false" title="Включить музыку">
+    <span class="platter" aria-hidden="true">
+      <span class="grooves"><span class="label">АМ</span></span>
+    </span>
+    <svg aria-hidden="true" viewBox="0 0 86 74" fill="none">
+      <defs>
+        <linearGradient id="brass" x1="0" y1="0" x2=".84" y2=".48">
+          <stop stop-color="#977046"/><stop offset=".34" stop-color="#ffedc5"/><stop offset=".52" stop-color="#c0965b"/><stop offset=".88" stop-color="#fff0c7"/><stop offset="1" stop-color="#87693a"/>
+        </linearGradient>
+        <radialGradient id="pivot" cx=".38" cy=".3" r=".71">
+          <stop stop-color="#fff8d7"/><stop offset=".48" stop-color="#e0bd7e"/><stop offset=".76" stop-color="#845e29"/><stop offset="1" stop-color="#ffe2a8"/>
+        </radialGradient>
+      </defs>
+      <circle cx="76" cy="11" r="8" fill="#261d19" stroke="url(#brass)" stroke-width="1.6"/>
+      <g class="arm">
+        <path d="M76 7V43Q76 47 72 51L66 57" stroke="#1e170d" stroke-width="4.4"/>
+        <path d="M76 7V43Q76 47 72 51L66 57" stroke="#e0ba7c" stroke-width="3.4"/>
+        <path d="M75.2 7V43Q75.2 46 71.2 50L65.2 56" stroke="#fff5d7" stroke-width="1.1"/>
+        <rect x="72.3" y="1.8" width="7.4" height="13.8" rx="1.5" fill="url(#brass)"/>
+        <g transform="translate(66 57) rotate(44)">
+          <rect x="-4" y="-6" width="8" height="13" rx="1.3" fill="url(#brass)" stroke="#5a3f22" stroke-width=".6"/>
+          <rect x="-1.9" y="4" width="3.8" height="4" fill="#322419"/>
+        </g>
+      </g>
+      <circle cx="76" cy="11" r="5.6" fill="url(#pivot)"/>
+      <circle cx="76" cy="11" r="1.4" fill="#5b4233"/>
+    </svg>
+  </button>
+
+  <div id="cover" class="cover">
+    <div class="pocket">
+      <div class="message">
+        <p>Мы хотим собрать за одним столом<br>самых близких людей.<br>И вас, конечно, тоже!</p>
+        <p class="instruction">Нажмите на печать,<br>чтобы открыть письмо</p>
+      </div>
+    </div>
+    <div class="lid">
+      <div class="flap">
+        <p class="invited">Приглашаем вас<br>на свадьбу</p>
+      </div>
+    </div>
+    <div class="wax">
+      <img src="media/seal.webp" width="408" height="496" alt="" fetchpriority="high">
+    </div>
+    <button class="unseal" id="unseal" type="button" aria-label="Открыть свадебное приглашение"></button>
+  </div>
+
+  <main id="invitation">
+    <header class="hero" id="start">
+      <div class="still">
+        <div class="medallion">
+          <span class="bow" aria-hidden="true"><img src="media/ribbon.webp" alt="" width="464" height="424"></span>
+          <h1 id="names" tabindex="-1"><span>Анна</span> <i>и</i> <span>Максим</span></h1>
+          <p>Будем счастливы видеть вас<br>на нашей свадьбе</p>
+          <time datetime="2027-08-14" aria-label="14 августа 2027 года">
+            <span>14</span><i>·</i><span>08</span><i>·</i><span>27</span>
+          </time>
+        </div>
+        <button type="button" id="portrait" class="snapshot" disabled aria-label="Рассмотреть фотографию Анны и Максима" aria-haspopup="dialog">
+          <img src="media/pair.webp" width="880" height="1100" alt="Анна и Максим">
+        </button>
+      </div>
+    </header>
+    <section class="welcome" aria-labelledby="dear">
+      <div class="postcard" data-entry="letter">
+        <div class="paper-message">
+          <h2 id="dear">Дорогие гости!</h2>
+          <p>14 августа 2027 года мы станем семьёй.</p>
+          <p>Мы скажем друг другу «да» на&nbsp;берегу Волги. Хотим, чтобы в&nbsp;этот момент вы были рядом. А&nbsp;вечером будем танцевать!</p>
+        </div>
+        <div class="letter-pocket" aria-hidden="true"></div>
+        <span class="ring-seat" data-entry="ring">
+          <button type="button" class="jewel" disabled id="ring" aria-label="Прокатить кольцо ещё раз">
+            <img src="media/ring.webp" width="216" height="258" alt="">
+          </button>
+        </span>
+        <span class="flower-seat" data-entry="flower">
+          <img loading="lazy" class="letter-flower" src="media/flower.webp" width="442" height="406" alt="">
+        </span>
+      </div>
+    </section>
+
+    <div class="chapters">
+      <section class="location" aria-labelledby="where">
+        <div data-entry="ink">
+          <h2 id="where">Место встречи</h2>
+          <p class="venue">Ресторан «Липки»</p>
+          <address>Ярославский район, посёлок Сосновый,<br>ул. Набережная, 12</address>
+        </div>
+        <figure class="panels venue-photos" data-entry="panels" aria-label="Зал ресторана, сервировка и площадка для церемонии у Волги">
+          <div class="gallery-photo">
+            <img src="media/venue-1.webp" width="474" height="632" loading="lazy" decoding="async" alt="Зал с панорамными окнами и столами в белых скатертях">
+          </div>
+          <div class="gallery-photo">
+            <img src="media/venue-2.webp" width="474" height="632" loading="lazy" decoding="async" alt="Сервировка с оливковой салфеткой и белой гортензией">
+          </div>
+          <div class="gallery-photo">
+            <img src="media/venue-3.webp" width="474" height="632" loading="lazy" decoding="async" alt="Площадка для церемонии на берегу Волги">
+          </div>
+        </figure>
+        <details data-entry="route">
+          <summary>Как добраться</summary>
+          <div class="route">
+            <p>Автобус будет ждать вас у&nbsp;главного входа на&nbsp;вокзал Ярославль-Главный. В&nbsp;15:10 едем в&nbsp;ресторан, а&nbsp;в&nbsp;22:30 выезжаем обратно в&nbsp;город.</p>
+            <p>Машину можно оставить у&nbsp;ресторана. Въезд на&nbsp;парковку со&nbsp;стороны Набережной.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="day ticket" aria-labelledby="when" data-entry="ticket">
+        <h2 id="when" data-entry="heading">Программа</h2>
+        <ol class="times">
+          <li data-entry="moment"><time datetime="16:00">16:00</time><span>Сбор гостей</span></li>
+          <li data-entry="moment"><time datetime="16:30">16:30</time><span>Церемония у воды</span></li>
+          <li data-entry="moment"><time datetime="17:30">17:30</time><span>Праздничный ужин</span></li>
+          <li data-entry="moment"><time datetime="20:00">20:00</time><span>Торт и танцы</span></li>
+          <li data-entry="moment"><time datetime="22:00">22:00</time><span>Завершение вечера</span></li>
+        </ol>
+      </section>
+
+      <section class="wardrobe" aria-labelledby="what">
+        <div class="palette-copy" data-entry="ink">
+          <h2 id="what">Дресс-код</h2>
+          <p>Нам нравятся оттенки кофе, песка и&nbsp;зелени. Будет здорово, если для своего наряда вы выберете один из&nbsp;них.</p>
+          <ul class="palette" data-entry="swatches" aria-label="Оттенки нарядов" id="palette">
+            <li style="--color:#493127">
+              <button type="button" data-tone="chocolate" aria-label="Шоколад" aria-pressed="false" aria-controls="outfits" disabled><span aria-hidden="true"></span></button>
+            </li>
+            <li style="--color:#997463">
+              <button type="button" data-tone="latte" aria-label="Кофе с молоком" aria-pressed="false" aria-controls="outfits" disabled><span aria-hidden="true"></span></button>
+            </li>
+            <li style="--color:#d6cbb1">
+              <button type="button" data-tone="sand" aria-label="Песочный" aria-pressed="false" aria-controls="outfits" disabled><span aria-hidden="true"></span></button>
+            </li>
+            <li style="--color:#a3ad97">
+              <button type="button" data-tone="sage" aria-label="Шалфей" aria-pressed="false" aria-controls="outfits" disabled><span aria-hidden="true"></span></button>
+            </li>
+            <li style="--color:#56593a">
+              <button type="button" data-tone="olive" aria-label="Олива" aria-pressed="false" aria-controls="outfits" disabled><span aria-hidden="true"></span></button>
+            </li>
+          </ul>
+          <p id="palette-hint" hidden>Нажмите на цвет, чтобы выделить подходящие наряды.</p>
+        </div>
+        <figure class="panels lookbook" id="outfits">
+          <div class="outfit-row" data-entry="panels">
+            <div class="gallery-photo" data-tones="sage olive">
+              <img src="media/outfit-1.webp" width="418" height="627" loading="lazy" decoding="async" alt="Оливковое атласное платье с кремовой сумочкой">
+            </div>
+            <div class="gallery-photo" data-tones="chocolate">
+              <img src="media/outfit-2.webp" width="418" height="627" loading="lazy" decoding="async" alt="Шоколадное платье без рукавов">
+            </div>
+            <div class="gallery-photo" data-tones="sand latte">
+              <img src="media/outfit-3.webp" width="418" height="627" loading="lazy" decoding="async" alt="Песочное платье с запахом">
+            </div>
+          </div>
+          <div class="outfit-row" data-entry="panels">
+            <div class="gallery-photo" data-tones="chocolate latte">
+              <img src="media/outfit-4.webp" width="418" height="627" loading="lazy" decoding="async" alt="Шоколадный костюм с кремовой рубашкой">
+            </div>
+            <div class="gallery-photo" data-tones="olive">
+              <img src="media/outfit-5.webp" width="418" height="627" loading="lazy" decoding="async" alt="Светлая льняная рубашка и оливковые брюки">
+            </div>
+            <div class="gallery-photo" data-tones="sand">
+              <img src="media/outfit-6.webp" width="418" height="627" loading="lazy" decoding="async" alt="Песочный костюм и белая рубашка">
+            </div>
+          </div>
+        </figure>
+      </section>
+
+      <section class="reply ticket" hidden aria-labelledby="guest-title" data-entry="ticket">
+        <h2 id="guest-title" data-entry="heading">Анкета гостя</h2>
+        <p class="rsvp-by">Ответьте, пожалуйста, до&nbsp;14&nbsp;июля</p>
+        <form id="response" method="dialog" autocomplete="off" aria-describedby="demo-note">
+          <label for="person">Как вас зовут?</label>
+          <input type="text" pattern=".*\S.*" title="Введите имя" maxlength="60" required id="person" name="person" placeholder="Имя и фамилия">
+          <fieldset>
+            <legend>Сможете прийти?</legend>
+            <label><input type="radio" name="visit" value="one" required>Да, приду</label>
+            <label><input type="radio" name="visit" value="two">Будем вдвоём</label>
+            <label><input type="radio" name="visit" value="no">К сожалению, не получится</label>
+          </fieldset>
+          <div id="extra" hidden>
+            <label for="other">Кто будет с вами?</label>
+            <input type="text" pattern=".*\S.*" title="Введите имя" maxlength="60" id="other" disabled name="other" placeholder="Имя и фамилия">
+          </div>
+          <fieldset id="ride">
+            <legend>Вам нужен автобус из города?</legend>
+            <label><input name="bus" type="radio" value="yes" required>Да</label>
+            <label><input name="bus" type="radio" value="no">Нет</label>
+          </fieldset>
+          <button type="submit" class="answer" data-entry="answer">Подтвердить ответ</button>
+        </form>
+        <div class="thanks" hidden tabindex="-1" id="thanks" role="status">
+          <img class="receipt" src="media/seal.webp" width="408" height="496" alt="">
+          <p id="confirmation"></p>
+          <button type="button" class="answer" id="change">Изменить ответ</button>
+        </div>
+        <p class="demo" id="demo-note">Демо-анкета. Ответ никуда не&nbsp;отправляется и&nbsp;исчезнет при&nbsp;обновлении страницы.</p>
+      </section>
+    </div>
+    <footer>
+      <div data-entry="sign">
+        <p>С любовью,</p>
+        <p class="signature">Анна и Максим</p>
+        <time datetime="2027-08-14">14 августа 2027</time>
+      </div>
+    </footer>
+  </main>
+  <dialog id="photo" aria-label="Фотография Анны и Максима">
+    <button type="button" id="close-photo" aria-label="Закрыть фотографию" autofocus>
+      <img src="media/pair.webp" alt="Анна и Максим на прогулке" width="880" height="1100">
+      <span>Анна и Максим</span>
+    </button>
+  </dialog>
+</body>
+</html>
